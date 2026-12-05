@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Game &amp; App Vault</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='85'>&#128230;</text></svg>" />
+<style>
+  :root {
+    --bg-deep: #060b14;
+    --bg-navy: #0b1628;
+    --bg-panel: rgba(11, 23, 44, 0.92);
+    --bg-card: rgba(13, 27, 52, 0.92);
+    --bg-card-hover: rgba(18, 38, 72, 0.98);
+    --text-main: #eef5ff;
+    --text-muted: #8ea5c7;
+    --accent: #38bdf8;
+    --accent-2: #2563eb;
+    --accent-glow: rgba(56, 189, 248, 0.28);
+    --danger: #f87171;
+    --danger-bg: rgba(248, 113, 113, 0.14);
+    --border: rgba(56, 189, 248, 0.22);
+    --border-strong: rgba(96, 165, 250, 0.45);
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --radius-sm: 9px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Myanmar", sans-serif;
+    background-color: var(--bg-deep);
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(37, 99, 235, 0.24), transparent 44%),
+      radial-gradient(circle at 86% 18%, rgba(56, 189, 248, 0.16), transparent 42%),
+      radial-gradient(circle at 50% 100%, rgba(14, 116, 144, 0.18), transparent 52%),
+      linear-gradient(180deg, #060b14 0%, #091324 55%, #050a12 100%);
+    color: var(--text-main);
+  }
+
+  .app-shell {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 24px 18px 64px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 18px 20px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(125, 211, 252, 0.12);
+    position: relative;
+    z-index: 2;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .brand-badge {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #2563eb 0%, #0284c7 55%, #38bdf8 100%);
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    font-weight: 800;
+    color: #041122;
+    box-shadow: 0 6px 20px var(--accent-glow);
+    flex-shrink: 0;
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #f8fbff;
+  }
+
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 3;
+  }
+
+  .btn {
+    border: 1px solid var(--border);
+    background: rgba(15, 31, 58, 0.95);
+    color: var(--text-main);
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .btn:hover {
+    background: rgba(23, 46, 84, 0.98);
+    border-color: var(--border-strong);
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    color: #f8fbff;
+    border-color: rgba(125, 211, 252, 0.35);
+    box-shadow: 0 6px 18px rgba(14, 165, 233, 0.28);
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #3b82f6, #38bdf8);
+    border-color: rgba(186, 230, 253, 0.55);
+  }
+
+  .btn-danger {
+    background: var(--danger-bg);
+    color: #fecaca;
+    border-color: rgba(248, 113, 113, 0.38);
+  }
+
+  .btn-danger:hover {
+    background: rgba(248, 113, 113, 0.24);
+  }
+
+  .toolbar {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .filter-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .chip {
+    border: 1px solid var(--border);
+    background: rgba(10, 22, 42, 0.92);
+    color: var(--text-muted);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: all 0.15s ease;
+  }
+
+  .chip:hover {
+    color: var(--text-main);
+    border-color: var(--border-strong);
+  }
+
+  .chip.active {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.34), rgba(56, 189, 248, 0.24));
+    color: #e0f2fe;
+    border-color: var(--accent);
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.18);
+  }
+
+  .search-input {
+    min-width: 220px;
+    flex: 0 1 280px;
+    padding: 9px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: rgba(9, 20, 38, 0.92);
+    color: var(--text-main);
+    font-size: 0.88rem;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .search-input::placeholder {
+    color: #6c84a8;
+  }
+
+  .search-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+  }
+
+  .grid {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+    background: var(--bg-card-hover);
+    border-color: var(--border-strong);
+    box-shadow: 0 14px 32px rgba(2, 12, 28, 0.6), 0 0 20px rgba(56, 189, 248, 0.1);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, rgba(37, 99, 235, 0.28), rgba(56, 189, 248, 0.14));
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    display: grid;
+    place-items: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+  }
+
+  .card-type {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.12);
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.22);
+  }
+
+  .card-title {
+    margin: 10px 0 6px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #f8fbff;
+    word-break: break-word;
+  }
+
+  .card-desc {
+    margin: 0;
+    font-size: 0.87rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(56, 189, 248, 0.14);
+  }
+
+  .card-footer .btn {
+    padding: 8px 14px;
+    font-size: 0.85rem;
+  }
+
+  .empty-state {
+    grid-column: 1 / -1;
+    background: var(--bg-panel);
+    border: 1px dashed rgba(56, 189, 248, 0.32);
+    border-radius: var(--radius-lg);
+    padding: 48px 24px;
+    text-align: center;
+  }
+
+  .empty-state h2 {
+    margin: 0 0 8px;
+    font-size: 1.15rem;
+    color: #f1f7ff;
+  }
+
+  .empty-state p {
+    margin: 0 0 18px;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 7, 17, 0.82);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    z-index: 999;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal {
+    width: 100%;
+    max-width: 540px;
+    background: #0b172c;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    box-shadow: 0 24px 54px rgba(0, 0, 0, 0.65);
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    z-index: 1000;
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .modal-header h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    color: #f8fbff;
+  }
+
+  .close-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 8px;
+    touch-action: manipulation;
+  }
+
+  .close-btn:hover {
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--text-main);
+  }
+
+  .field {
+    margin-bottom: 14px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #cfe2ff;
+  }
+
+  .field input[type="text"],
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: #071020;
+    color: var(--text-main);
+    font-size: 0.9rem;
+    font-family: inherit;
+    outline: none;
+  }
+
+  .field input[type="text"]:focus,
+  .field select:focus,
+  .field textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+  }
+
+  .field textarea {
+    min-height: 130px;
+    resize: vertical;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.82rem;
+  }
+
+  .file-drop {
+    border: 1.5px dashed rgba(56, 189, 248, 0.4);
+    background: rgba(14, 30, 56, 0.72);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+
+  .file-drop p {
+    margin: 0 0 8px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .runner-overlay {
+    position: fixed;
+    inset: 0;
+    background: #040913;
+    z-index: 1100;
+    display: none;
+    flex-direction: column;
+  }
+
+  .runner-overlay.open {
+    display: flex;
+  }
+
+  .runner-bar {
+    height: 52px;
+    background: #081224;
+    color: #f8fbff;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .runner-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #e0f2fe;
+  }
+
+  .runner-frame {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: #060b14;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #0d1f3c;
+    color: #f0f9ff;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 1200;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-badge">V</div>
+        <div>
+          <h1>Game &amp; App Vault</h1>
+          <p>ကိုယ်ပိုင် HTML ဂိမ်းများနှင့် App များကို စုစည်းဖွင့်လှစ်ရန်</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary" id="openAddBtn">+ ဂိမ်း / App ထည့်ရန်</button>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="filter-group" role="tablist" aria-label="Category Filter">
+        <button type="button" class="chip active" data-filter="all">အားလုံး</button>
+        <button type="button" class="chip" data-filter="game">ဂိမ်းများ (Games)</button>
+        <button type="button" class="chip" data-filter="app">App များ (Apps)</button>
+      </div>
+      <input type="search" class="search-input" id="searchInput" placeholder="ရှာဖွေရန်..." aria-label="Search items" />
+    </div>
+
+    <main class="grid" id="vaultGrid"></main>
+  </div>
+
+  <!-- Add Item Modal -->
+  <div class="modal-backdrop" id="addModal" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="addModalTitle">HTML ဂိမ်း / App အသစ်ထည့်ရန်</h2>
+        <button type="button" class="close-btn" id="closeAddModal" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="file-drop">
+        <p>.html ဖိုင်ကို ရွေးချယ်တင်နိုင်သလို အောက်တွင် HTML ကုဒ်ကိုလည်း ထည့်နိုင်ပါသည်</p>
+        <input type="file" id="htmlFileInput" accept=".html,.htm,text/html" />
+      </div>
+
+      <form id="addItemForm">
+        <div class="field">
+          <label for="itemTitle">အမည် (Title)</label>
+          <input type="text" id="itemTitle" placeholder="ဥပမာ - My Mini Game" required />
+        </div>
+
+        <div class="field">
+          <label for="itemCategory">အမျိုးအစား (Category)</label>
+          <select id="itemCategory">
+            <option value="game">Game (ဂိမ်း)</option>
+            <option value="app">App (အက်ပလီကေးရှင်း)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="itemDesc">ဖော်ပြချက် (Description)</label>
+          <input type="text" id="itemDesc" placeholder="အတိုချုံး ဖော်ပြချက် (မထည့်လည်း ရပါသည်)" />
+        </div>
+
+        <div class="field">
+          <label for="itemHtml">HTML ကုဒ် (HTML Code)</label>
+          <textarea id="itemHtml" placeholder="<!DOCTYPE html>..." required></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn" id="cancelAddBtn">မလုပ်တော့ပါ</button>
+          <button type="submit" class="btn btn-primary">သိမ်းဆည်းမည်</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div class="modal-backdrop" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal" style="max-width: 400px;">
+      <div class="modal-header">
+        <h2 id="deleteModalTitle">ဖျက်ရန် သေချာပါသလား?</h2>
+        <button type="button" class="close-btn" id="closeDeleteModal" aria-label="Close">&times;</button>
+      </div>
+      <p id="deleteTargetText" style="margin: 0 0 8px; color: var(--text-muted); font-size: 0.92rem;"></p>
+      <div class="modal-footer">
+        <button type="button" class="btn" id="cancelDeleteBtn">မဖျက်ပါ</button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteBtn">ဖျက်မည်</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Runner -->
+  <div class="runner-overlay" id="runnerOverlay">
+    <div class="runner-bar">
+      <div class="runner-title" id="runnerTitle">Running...</div>
+      <button type="button" class="btn" id="exitRunnerBtn">ထွက်မည် (Exit)</button>
+    </div>
+    <iframe class="runner-frame" id="runnerFrame" sandbox="allow-scripts allow-forms allow-modals allow-pointer-lock"></iframe>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "leo6_game_app_vault_items_v1";
+      let memoryItems = [];
+      let activeFilter = "all";
+      let searchQuery = "";
+      let pendingDeleteId = null;
+
+      const vaultGrid = document.getElementById("vaultGrid");
+      const addModal = document.getElementById("addModal");
+      const deleteModal = document.getElementById("deleteModal");
+      const addItemForm = document.getElementById("addItemForm");
+      const htmlFileInput = document.getElementById("htmlFileInput");
+      const itemTitleInput = document.getElementById("itemTitle");
+      const itemCategoryInput = document.getElementById("itemCategory");
+      const itemDescInput = document.getElementById("itemDesc");
+      const itemHtmlInput = document.getElementById("itemHtml");
+      const searchInput = document.getElementById("searchInput");
+      const runnerOverlay = document.getElementById("runnerOverlay");
+      const runnerFrame = document.getElementById("runnerFrame");
+      const runnerTitle = document.getElementById("runnerTitle");
+      const deleteTargetText = document.getElementById("deleteTargetText");
+      const toastEl = document.getElementById("toast");
+
+      function showToast(message) {
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          toastEl.classList.remove("show");
+        }, 2400);
+      }
+
+      function loadItems() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return memoryItems.slice();
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            memoryItems = parsed;
+            return parsed;
+          }
+        } catch (err) {
+          // Fallback to in-memory storage when localStorage is restricted
+        }
+        return memoryItems.slice();
+      }
+
+      function saveItems(items) {
+        memoryItems = items.slice();
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        } catch (err) {
+          showToast("Storage ကန့်သတ်ချက်ရှိသဖြင့် လက်ရှိ session ထဲတွင် သိမ်းထားပါသည်");
+        }
+      }
+
+      function extractHtmlMetadata(htmlText, fallbackFileName) {
+        let title = "";
+        let description = "";
+
+        try {
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(htmlText, "text/html");
+          const titleEl = doc.querySelector("title");
+          if (titleEl && titleEl.textContent.trim()) {
+            title = titleEl.textContent.trim();
+          }
+          const metaDesc = doc.querySelector('meta[name="description"]');
+          if (metaDesc && metaDesc.getAttribute("content")) {
+            description = metaDesc.getAttribute("content").trim();
+          }
+        } catch (err) {
+          // Ignore parse issues and fall back safely
+        }
+
+        if (!title && fallbackFileName) {
+          title = fallbackFileName.replace(/\.(html|htm)$/i, "").replace(/[_-]+/g, " ").trim();
+        }
+        if (!description) {
+          description = "HTML ဖိုင်မှ ထည့်သွင်းထားသော အရာ";
+        }
+        return { title, description };
+      }
+
+      function openAddModal() {
+        if (!addModal) return;
+        if (addItemForm) addItemForm.reset();
+        if (htmlFileInput) htmlFileInput.value = "";
+        addModal.classList.add("open");
+        if (itemTitleInput) {
+          setTimeout(() => itemTitleInput.focus(), 20);
+        }
+      }
+
+      function closeAddModal() {
+        if (!addModal) return;
+        addModal.classList.remove("open");
+      }
+
+      function openDeleteModal(item) {
+        if (!deleteModal) return;
+        pendingDeleteId = item.id;
+        if (deleteTargetText) {
+          deleteTargetText.textContent = '"' + (item.title || "Untitled") + '" ကို Vault ထဲမှ ဖယ်ရှားပါမည်။';
+        }
+        deleteModal.classList.add("open");
+      }
+
+      function closeDeleteModal() {
+        pendingDeleteId = null;
+        if (!deleteModal) return;
+        deleteModal.classList.remove("open");
+      }
+
+      function launchItem(item) {
+        if (!runnerOverlay || !runnerFrame) return;
+        if (runnerTitle) runnerTitle.textContent = item.title || "Vault Item";
+        runn
